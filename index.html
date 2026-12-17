@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Escrow — Institutional Transaction Coordination &amp; Settlement</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="js/config/tailwind.config.js"></script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-white text-[#0F2537] antialiased selection:bg-[#01426A] selection:text-white">
+
+  <div id="demoBanner" class="bg-amber-100 border-b border-amber-300 text-amber-950 text-xs sm:text-sm font-semibold text-center px-4 py-2">
+    Demo prototype: no real funds are held, no real accounts exist, and sign-in is simulated. Do not send money.
+  </div>
+
+  <!-- Sticky Top Navigation Bar -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-[#DCE4EC]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-4">
+        <button type="button" onclick="navigate('home')" class="flex items-center gap-3 text-left group focus:outline-none">
+          <div class="w-10 h-10 rounded-lg bg-[#01426A] text-white font-extrabold text-base flex items-center justify-center shadow-sm group-hover:bg-[#003150] transition-colors">
+            PE
+          </div>
+          <div>
+            <span class="block text-lg font-extrabold tracking-tight text-[#01426A] leading-none">Project Escrow</span>
+            <span class="block text-[11px] font-semibold uppercase tracking-wider text-[#52657A] mt-1">Transaction Coordination</span>
+          </div>
+        </button>
+
+        <nav class="hidden lg:flex items-center gap-1" aria-label="Main Navigation">
+          <div class="nav-item">
+            <button type="button" onclick="toggleDropdown(this)" class="px-3.5 py-2.5 rounded-lg text-sm font-semibold text-[#0F2537] hover:bg-[#F4F7FA] hover:text-[#01426A] inline-flex items-center gap-1 transition-colors">
+              <span>How It Works</span>
+              <span class="text-xs opacity-70">▾</span>
+            </button>
+            <div class="dropdown-panel">
+              <button type="button" onclick="navigate('what-is-escrow')" class="w-full text-left px-3.5 py-2.5 rounded-lg hover:bg-[#F4F7FA] transition-colors">
+                <strong class="block text-sm font-bold text-[#01426A]">What Is Escrow?</strong>
+                <span class="block text-xs text-[#52657A] mt-0.5">Core mechanics &amp; neutral coordination</span>
+              </button>
+              <button type="button" onclick="navigate('process')" class="w-full text-left px-3.5 py-2.5 rounded-lg hover:bg-[#F4F7FA] transition-colors">
+                <strong class="block text-sm font-bold text-[#01426A]">5-Stage Settlement Process</strong>
+                <span class="block text-xs text-[#52657A] mt-0.5">Step-by-step verification lifecycle</span>
+              </button>
+              <button type="button" onclick="navigate('compliance')" class="w-full text-left px-3.5 py-2.5 rounded-lg hover:bg-[#F4F7FA] transition-colors">
+                <strong class="block text-sm font-bold text-[#01426A]">KYC, AML &amp; Compliance</strong>
+                <span class="block text-xs text-[#52657A] mt-0.5">Counterparty onboarding standards</span>
+              </button>
+              <button type="button" onclick="navigate('legal-templates')" class="w-full text-left px-3.5 py-2.5 rounded-lg hover:bg-[#F4F7FA] transition-colors">
+                <strong class="block text-sm font-bold text-[#01426A]">Agreement Frameworks</strong>
+                <span class="block text-xs text-[#52657A] mt-0.5">Standard clauses &amp; condition schedules</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="nav-item">
+            <button type="button" onclick="toggleDropdown(this)" class="px-3.5 py-2.5 rounded-lg text-sm font-semibold text-[#0F2537] hover:bg-[#F4F7FA] hover:text-[#01426A] inline-flex items-center gap-1 transition-colors">
+              <span>Our Services</span>
+              <span class="text-xs opacity-70">▾</span>
+            </button>
+            <div class="dropdown-panel">
+              <button type="button" onclick="navigate('real-estate')" class="w-full text-left px-3.5 py-2.5 rounded-lg hover:bg-[#F4F7FA] transition-colors">
+                <strong class="block text-sm font-bold text-[#01426A]">Real Estate Transactions</strong>
+                <span class="block text-xs text-[#52657A] mt-0.5">Property acquisitions &amp; title closings</span>
+              </button>
+              <button type="button" onclick="navigate('investment')" class="w-full text-left px-3.5 py-2.5 rounded-lg hover:bg-[#F4F7FA] transition-colors">
+                <strong class="block text-sm font-bold text-[#01426A]">Investment Transactions</strong>
+                <span class="block text-xs text-[#52657A] mt-0.5">Equity subscriptions &amp; SPV capital</span>
+              </button>
+              <button type="button" onclick="navigate('mortgage')" class="w-full text-left px-3.5 py-2.5 rounded-lg hover:bg-[#F4F7FA] transition-colors">
+                <strong class="block text-sm font-bold text-[#01426A]">Mortgage Transactions</strong>
+                <span class="block text-xs text-[#52657A] mt-0.5">Lender disbursements &amp; payoff coordination</span>
+              </button>
+              <button type="button" onclick="navigate('business-financing')" class="w-full text-left px-3.5 py-2.5 rounded-lg hover:bg-[#F4F7FA] transition-colors">
+                <strong class="block text-sm font-bold text-[#01426A]">Business Financing</strong>
+                <span class="block text-xs text-[#52657A] mt-0.5">Tranche facilities &amp; debt covenants</span>
+              </button>
+              <button type="button" onclick="navigate('commercial')" class="w-full text-left px-3.5 py-2.5 rounded-lg hover:bg-[#F4F7FA] transition-colors">
+                <strong class="block text-sm font-bold text-[#01426A]">Commercial Agreements</strong>
+                <span class="block text-xs text-[#52657A] mt-0.5">High-value B2B &amp; supply contracts</span>
+              </button>
+              <button type="button" onclick="navigate('international')" class="w-full text-left px-3.5 py-2.5 rounded-lg hover:bg-[#F4F7FA] transition-colors">
+                <strong class="block text-sm font-bold text-[#01426A]">International Dealings</strong>
+                <span class="block text-xs text-[#52657A] mt-0.5">Cross-border trade &amp; milestone settlement</span>
+              </button>
+            </div>
+          </div>
+
+          <button type="button" onclick="navigate('fee-schedule')" class="px-3.5 py-2.5 rounded-lg text-sm font-semibold text-[#0F2537] hover:bg-[#F4F7FA] hover:text-[#01426A] transition-colors">
+            Fee Schedule
+          </button>
+
+          <div class="nav-item">
+            <button type="button" onclick="toggleDropdown(this)" class="px-3.5 py-2.5 rounded-lg text-sm font-semibold text-[#0F2537] hover:bg-[#F4F7FA] hover:text-[#01426A] inline-flex items-center gap-1 transition-colors">
+              <span>Governance</span>
+              <span class="text-xs opacity-70">▾</span>
+            </button>
+            <div class="dropdown-panel">
+              <button type="button" onclick="navigate('governance')" class="w-full text-left px-3.5 py-2.5 rounded-lg hover:bg-[#F4F7FA] transition-colors">
+                <strong class="block text-sm font-bold text-[#01426A]">Verification &amp; Governance</strong>
+                <span class="block text-xs text-[#52657A] mt-0.5">Approvals &amp; audit trails</span>
+              </button>
+              <button type="button" onclick="navigate('institutional-partners')" class="w-full text-left px-3.5 py-2.5 rounded-lg hover:bg-[#F4F7FA] transition-colors">
+                <strong class="block text-sm font-bold text-[#01426A]">Brokers, Counsel &amp; Advisors</strong>
+                <span class="block text-xs text-[#52657A] mt-0.5">Third-party coordinator access</span>
+              </button>
+            </div>
+          </div>
+        </nav>
+
+        <div class="nav-actions flex items-center gap-2.5">
+          <button type="button" onclick="openAuthModal('signin')" class="px-4 py-2.5 rounded-lg text-sm font-semibold text-[#01426A] border border-[#DCE4EC] hover:bg-[#F4F7FA] transition-colors">
+            Sign In
+          </button>
+          <button type="button" onclick="openAuthModal('signup')" class="px-4 py-2.5 rounded-lg text-sm font-bold text-white bg-[#2BB656] hover:bg-[#239B48] shadow-sm transition-colors">
+            Create Account
+          </button>
+          <button type="button" onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-lg border border-[#DCE4EC] text-[#01426A] hover:bg-[#F4F7FA]">
+            ☰
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-[#DCE4EC] px-4 py-4 space-y-4 max-h-[80vh] overflow-y-auto">
+      <div>
+        <p class="text-[11px] font-bold uppercase tracking-wider text-[#52657A] px-2 mb-1.5">How It Works</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-1">
+          <button type="button" onclick="navigate('what-is-escrow')" class="text-left px-3 py-2 rounded-lg text-sm font-semibold text-[#01426A] hover:bg-[#F4F7FA]">What Is Escrow?</button>
+          <button type="button" onclick="navigate('process')" class="text-left px-3 py-2 rounded-lg text-sm font-semibold text-[#01426A] hover:bg-[#F4F7FA]">5-Stage Settlement Process</button>
+          <button type="button" onclick="navigate('compliance')" class="text-left px-3 py-2 rounded-lg text-sm font-semibold text-[#01426A] hover:bg-[#F4F7FA]">KYC, AML &amp; Compliance</button>
+          <button type="button" onclick="navigate('legal-templates')" class="text-left px-3 py-2 rounded-lg text-sm font-semibold text-[#01426A] hover:bg-[#F4F7FA]">Agreement Frameworks</button>
+        </div>
+      </div>
+      <div>
+        <p class="text-[11px] font-bold uppercase tracking-wider text-[#52657A] px-2 mb-1.5">Our Services</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-1">
+          <button type="button" onclick="navigate('real-estate')" class="text-left px-3 py-2 rounded-lg text-sm font-semibold text-[#01426A] hover:bg-[#F4F7FA]">Real Estate Transactions</button>
+          <button type="button" onclick="navigate('investment')" class="text-left px-3 py-2 rounded-lg text-sm font-semibold text-[#01426A] hover:bg-[#F4F7FA]">Investment Transactions</button>
+          <button type="button" onclick="navigate('mortgage')" class="text-left px-3 py-2 rounded-lg text-sm font-semibold text-[#01426A] hover:bg-[#F4F7FA]">Mortgage Transactions</button>
+          <button type="button" onclick="navigate('business-financing')" class="text-left px-3 py-2 rounded-lg text-sm font-semibold text-[#01426A] hover:bg-[#F4F7FA]">Business Financing</button>
+          <button type="button" onclick="navigate('commercial')" class="text-left px-3 py-2 rounded-lg text-sm font-semibold text-[#01426A] hover:bg-[#F4F7FA]">Commercial Agreements</button>
+          <button type="button" onclick="navigate('international')" class="text-left px-3 py-2 rounded-lg text-sm font-semibold text-[#01426A] hover:bg-[#F4F7FA]">International Dealings</button>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-2 pt-2 border-t border-[#DCE4EC]">
+        <button type="button" onclick="navigate('fee-schedule')" class="px-3 py-2 rounded-lg text-sm font-semibold text-[#01426A] bg-[#F4F7FA]">Fee Schedule</button>
+        <button type="button" onclick="navigate('governance')" class="px-3 py-2 rounded-lg text-sm font-semibold text-[#01426A] bg-[#F4F7FA]">Verification &amp; Governance</button>
+        <button type="button" onclick="navigate('institutional-partners')" class="px-3 py-2 rounded-lg text-sm font-semibold text-[#01426A] bg-[#F4F7FA]">Brokers, Counsel &amp; Advisors</button>
+        <button type="button" onclick="navigate('portal')" class="px-3 py-2 rounded-lg text-sm font-bold text-white bg-[#01426A]">Transaction Room</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Inline Notification Banner -->
+  <div id="statusToast" class="hidden fixed bottom-5 right-5 z-50 max-w-md bg-[#0A2540] text-white px-4 py-3 rounded-lg shadow-xl border border-white/15 flex items-center justify-between gap-3 text-sm">
+    <span id="statusToastText"></span>
+    <button type="button" onclick="hideToast()" class="text-slate-300 hover:text-white font-bold px-1">✕</button>
+  </div>
+
+  <!-- Main Dynamic Container -->
+  <main id="app"></main>
+
+  <!-- Sign In & Create Account Modal -->
+  <div id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle" onclick="if(event.target===this) closeAuthModal()" class="hidden fixed inset-0 z-50 bg-[#0A2540]/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white border border-[#DCE4EC] rounded-xl w-full max-w-md p-6 sm:p-7 shadow-2xl max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h2 id="authModalTitle" class="text-lg sm:text-xl font-extrabold text-[#0A2540]">Sign In to Project Escrow</h2>
+        <button type="button" onclick="closeAuthModal()" aria-label="Close Auth Modal" class="px-2.5 py-1 rounded-lg text-[#52657A] hover:bg-[#F4F7FA] font-bold">✕</button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-1.5 bg-[#F4F7FA] p-1 rounded-lg border border-[#DCE4EC] mb-4">
+        <button type="button" id="tabSignIn" onclick="switchAuthTab('signin')" class="py-2 px-3 rounded-md text-xs sm:text-sm font-bold bg-white text-[#01426A] shadow-sm">Sign In</button>
+        <button type="button" id="tabSignUp" onclick="switchAuthTab('signup')" class="py-2 px-3 rounded-md text-xs sm:text-sm font-semibold text-[#52657A] hover:text-[#0A2540]">Create Account</button>
+      </div>
+
+      <p id="authDemoNote" class="mb-3 text-[11px] font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">Demo only: authentication is simulated and nothing is stored on a server.</p>
+
+      <div id="authError" class="hidden mb-3 p-3 rounded-lg bg-red-50 border border-red-200 text-xs font-semibold text-red-700"></div>
+
+      <form id="signInForm" onsubmit="handleSignIn(event)" class="space-y-3.5">
+        <div>
+          <label for="loginEmail" class="block text-xs font-semibold text-[#0F2537] mb-1">Work or Registered Email</label>
+          <input type="email" id="loginEmail" required placeholder="counsel@firm.com" class="w-full px-3.5 py-2.5 rounded-lg bg-[#F4F7FA] border border-[#DCE4EC] text-sm text-[#0F2537]" />
+        </div>
+        <div>
+          <label for="loginPassword" class="block text-xs font-semibold text-[#0F2537] mb-1">Password</label>
+          <input type="password" id="loginPassword" required placeholder="••••••••••••" class="w-full px-3.5 py-2.5 rounded-lg bg-[#F4F7FA] border border-[#DCE4EC] text-sm text-[#0F2537]" />
+        </div>
+        <div>
+          <label for="loginMfa" class="block text-xs font-semibold text-[#0F2537] mb-1">Verification Code (MFA — Optional)</label>
+          <input type="text" id="loginMfa" maxlength="6" placeholder="6-digit code" class="w-full px-3.5 py-2.5 rounded-lg bg-[#F4F7FA] border border-[#DCE4EC] text-sm text-[#0F2537]" />
+        </div>
+        <button type="submit" class="w-full py-3 px-4 rounded-lg text-sm font-bold text-white bg-[#01426A] hover:bg-[#003150] transition-colors">
+          Sign In to Transaction Room →
+        </button>
+      </form>
+
+      <form id="signUpForm" onsubmit="handleSignUp(event)" class="hidden space-y-3.5">
+        <div>
+          <label class="block text-xs font-semibold text-[#0F2537] mb-1.5">Account Type &amp; Role</label>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" data-type="Corporate Entity" onclick="selectAcctType(this)" class="acct-type-btn py-2 px-2 rounded-lg border border-[#01426A] bg-[#EEF5FC] text-[#01426A] text-xs font-bold text-center">Corporate Entity</button>
+            <button type="button" data-type="Individual Principal" onclick="selectAcctType(this)" class="acct-type-btn py-2 px-2 rounded-lg border border-[#DCE4EC] bg-white text-[#0F2537] text-xs font-semibold text-center hover:bg-[#F4F7FA]">Individual</button>
+            <button type="button" data-type="Advisor / Counsel" onclick="selectAcctType(this)" class="acct-type-btn py-2 px-2 rounded-lg border border-[#DCE4EC] bg-white text-[#0F2537] text-xs font-semibold text-center hover:bg-[#F4F7FA]">Advisor / Counsel</button>
+          </div>
+        </div>
+        <div>
+          <label for="regName" class="block text-xs font-semibold text-[#0F2537] mb-1">Full Name</label>
+          <input type="text" id="regName" required placeholder="Adebayo Ogunleye" class="w-full px-3.5 py-2.5 rounded-lg bg-[#F4F7FA] border border-[#DCE4EC] text-sm text-[#0F2537]" />
+        </div>
+        <div id="orgFieldWrap">
+          <label for="regOrg" class="block text-xs font-semibold text-[#0F2537] mb-1">Organization / Firm Name</label>
+          <input type="text" id="regOrg" placeholder="Atlantic Commercial Holdings Ltd" class="w-full px-3.5 py-2.5 rounded-lg bg-[#F4F7FA] border border-[#DCE4EC] text-sm text-[#0F2537]" />
+        </div>
+        <div>
+          <label for="regEmail" class="block text-xs font-semibold text-[#0F2537] mb-1">Work Email Address</label>
+          <input type="email" id="regEmail" required placeholder="adebayo@atlanticholdings.com" class="w-full px-3.5 py-2.5 rounded-lg bg-[#F4F7FA] border border-[#DCE4EC] text-sm text-[#0F2537]" />
+        </div>
+        <div>
+          <label for="regPassword" class="block text-xs font-semibold text-[#0F2537] mb-1">Create Password (min. 8 characters)</label>
+          <input type="password" id="regPassword" required minlength="8" placeholder="At least 8 characters" class="w-full px-3.5 py-2.5 rounded-lg bg-[#F4F7FA] border border-[#DCE4EC] text-sm text-[#0F2537]" />
+        </div>
+        <label class="flex items-start gap-2 text-xs text-[#52657A] cursor-pointer">
+          <input type="checkbox" id="regTerms" required class="mt-0.5 rounded border-[#DCE4EC]" />
+          <span>I confirm I am authorized to act and agree to Project Escrow's engagement terms and KYC/AML standards.</span>
+        </label>
+        <button type="submit" class="w-full py-3 px-4 rounded-lg text-sm font-bold text-white bg-[#2BB656] hover:bg-[#239B48] transition-colors">
+          Create Account →
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Corporate Footer -->
+  <footer class="bg-[#0A2540] text-[#CBD8E6] pt-14 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-white/10">
+        <div>
+          <p class="text-white font-extrabold text-lg">Project Escrow</p>
+          <p class="text-sm text-[#B8C7D9] mt-2 leading-relaxed">
+            Structured transaction coordination and condition verification for real estate, corporate finance, investments, and cross-border commercial agreements.
+          </p>
+        </div>
+        <div>
+          <h4 class="text-white text-sm font-bold uppercase tracking-wider mb-3">Practice Areas</h4>
+          <div class="space-y-1.5 text-sm">
+            <button type="button" onclick="navigate('real-estate')" class="block text-[#B8C7D9] hover:text-white text-left">Real Estate Transactions</button>
+            <button type="button" onclick="navigate('investment')" class="block text-[#B8C7D9] hover:text-white text-left">Investment &amp; Equity</button>
+            <button type="button" onclick="navigate('mortgage')" class="block text-[#B8C7D9] hover:text-white text-left">Mortgage &amp; Lending</button>
+            <button type="button" onclick="navigate('business-financing')" class="block text-[#B8C7D9] hover:text-white text-left">Business Financing</button>
+            <button type="button" onclick="navigate('international')" class="block text-[#B8C7D9] hover:text-white text-left">International Dealings</button>
+          </div>
+        </div>
+        <div>
+          <h4 class="text-white text-sm font-bold uppercase tracking-wider mb-3">Governance &amp; Standards</h4>
+          <div class="space-y-1.5 text-sm">
+            <button type="button" onclick="navigate('what-is-escrow')" class="block text-[#B8C7D9] hover:text-white text-left">What Is Escrow?</button>
+            <button type="button" onclick="navigate('compliance')" class="block text-[#B8C7D9] hover:text-white text-left">KYC &amp; AML Onboarding</button>
+            <button type="button" onclick="navigate('legal-templates')" class="block text-[#B8C7D9] hover:text-white text-left">Agreement Frameworks</button>
+            <button type="button" onclick="navigate('fee-schedule')" class="block text-[#B8C7D9] hover:text-white text-left">Fee Schedule</button>
+          </div>
+        </div>
+        <div>
+          <h4 class="text-white text-sm font-bold uppercase tracking-wider mb-3">Client Access</h4>
+          <div class="space-y-1.5 text-sm">
+            <button type="button" onclick="navigate('portal')" class="block text-[#B8C7D9] hover:text-white text-left">Transaction Room Login</button>
+            <button type="button" onclick="navigate('institutional-partners')" class="block text-[#B8C7D9] hover:text-white text-left">Advisors &amp; Legal Counsel</button>
+            <button type="button" onclick="navigate('governance')" class="block text-[#B8C7D9] hover:text-white text-left">Verification &amp; Governance</button>
+          </div>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 text-xs text-[#9FB3C8]">
+        <span>© 2026 Project Escrow. Institutional Transaction Coordination.</span>
+        <span>All mandates subject to formal agreement execution and counterparty verification.</span>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- Scripts load in dependency order: constants, state, data, utils, services, components, controllers, views, router, main. -->
+  <script src="js/config/runtime.js"></script>
+  <script src="js/config/constants.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/data/pages.js"></script>
+  <script src="js/data/page-extra.js"></script>
+  <script src="js/data/transaction-catalog.js"></script>
+  <script src="js/data/deals.js"></script>
+  <script src="js/data/funding-methods.js"></script>
+  <script src="js/utils/format.js"></script>
+  <script src="js/utils/ui.js"></script>
+  <script src="js/services/fees.js"></script>
+  <script src="js/services/deals.js"></script>
+  <script src="js/services/api.js"></script>
+  <script src="js/services/auth.js"></script>
+  <script src="js/components/diagrams.js"></script>
+  <script src="js/components/info-blocks.js"></script>
+  <script src="js/components/fee-explorer.js"></script>
+  <script src="js/controllers/wizard.js"></script>
+  <script src="js/controllers/portal.js"></script>
+  <script src="js/views/home.js"></script>
+  <script src="js/views/subpage.js"></script>
+  <script src="js/views/wizard.js"></script>
+  <script src="js/views/portal.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
